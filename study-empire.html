@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Study Empire — Sell the Shortcut</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0812;
+      --bg-card: #120f1a;
+      --border: #2e2a3a;
+      --text: #faf8ff;
+      --text-muted: #b8b0d0;
+      --study: #8b5cf6;
+      --study-bright: #c4b5fd;
+      --study-glow: rgba(139, 92, 246, 0.6);
+      --pink: #f472b6;
+      --cyan: #22d3ee;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; min-height: 100vh; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1.25rem 2rem;
+      background: linear-gradient(90deg, rgba(139, 92, 246, 0.4), rgba(244, 114, 182, 0.25));
+      backdrop-filter: blur(16px);
+      border-bottom: 2px solid transparent;
+      border-image: linear-gradient(90deg, var(--study-bright), var(--pink)) 1;
+    }
+    .nav-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 1.5rem; background: linear-gradient(135deg, var(--study-bright), var(--pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-decoration: none; }
+    .nav-links { display: flex; gap: 2.5rem; }
+    .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 1.05rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--study-bright); }
+    .nav-cta { display: inline-block; padding: 0.75rem 1.5rem; background: linear-gradient(135deg, var(--study-bright), var(--pink)); color: #fff; text-decoration: none; font-weight: 600; font-size: 1rem; border-radius: 12px; }
+    .nav-cta:hover { box-shadow: 0 8px 28px var(--study-glow); }
+
+    .page-hero {
+      text-align: center;
+      padding: 6rem 2rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 75% 55% at 50% 0%, rgba(139, 92, 246, 0.55), transparent 55%),
+        radial-gradient(ellipse 50% 45% at 80% 60%, rgba(244, 114, 182, 0.35), transparent 50%);
+      pointer-events: none;
+    }
+    .page-hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(3rem, 8vw, 5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+      position: relative;
+      color: var(--study-bright);
+      text-shadow: 0 0 60px var(--study-glow);
+    }
+    .page-hero .emoji { font-size: clamp(3rem, 6vw, 4rem); margin-bottom: 1rem; display: block; }
+    .page-hero .tagline {
+      font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto;
+      font-style: italic;
+    }
+
+    .content { padding: 2rem 2rem 5rem; }
+    .section {
+      max-width: 900px;
+      margin: 0 auto 3rem;
+      padding: 2.5rem;
+      background: linear-gradient(135deg, var(--bg-card) 0%, rgba(139, 92, 246, 0.3) 40%, rgba(244, 114, 182, 0.12) 100%);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      border-left: 6px solid var(--study-bright);
+    }
+    .section h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: var(--study-bright);
+    }
+    .section p, .section li { font-size: clamp(1.05rem, 2vw, 1.2rem); color: var(--text); margin-bottom: 1rem; }
+    .section ul { list-style: none; }
+    .section li { padding-left: 2rem; position: relative; }
+    .section li::before { content: '✓'; position: absolute; left: 0; color: var(--study-bright); font-weight: 700; font-size: 1.2rem; }
+    .section .punch {
+      margin-top: 2rem;
+      padding: 1.75rem 2rem;
+      background: rgba(99, 102, 241, 0.15);
+      border-radius: 16px;
+      border-left: 5px solid var(--study);
+    }
+    .section .punch p { font-size: 1.25rem; font-weight: 600; margin-bottom: 0; }
+    .cta-wrap { text-align: center; margin-top: 3rem; }
+    .cta-wrap a {
+      display: inline-block;
+      padding: 1.1rem 2.5rem;
+      background: linear-gradient(135deg, var(--study), var(--study-bright));
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      border-radius: 14px;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+    .cta-wrap a:hover { transform: translateY(-3px); box-shadow: 0 12px 32px var(--study-glow); }
+
+    footer { padding: 2.5rem 2rem; border-top: 2px solid transparent; border-image: linear-gradient(90deg, var(--study-bright), var(--pink)) 1; text-align: center; background: rgba(139, 92, 246, 0.08); }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; margin-bottom: 1.5rem; }
+    .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 1.05rem; }
+    .footer-links a:hover { color: var(--study-bright); }
+    .footer-contact { color: var(--text-muted); font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="school.html" class="nav-logo">Two Empires</a>
+      <div class="nav-links">
+        <a href="study-empire.html">Study Empire</a>
+        <a href="prompt-shop.html">Prompt Shop</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <a href="contact.html" class="nav-cta">Contact</a>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <span class="emoji">📚⚡</span>
+    <h1>Digital Study Empire</h1>
+    <p class="tagline">Students hate making notes. I sell the shortcut. You pass.</p>
+  </header>
+
+  <main class="content">
+    <div class="section">
+      <h2>What I create & sell</h2>
+      <ul>
+        <li>Aesthetic flashcards</li>
+        <li>Middle school study guides</li>
+        <li>Homework templates</li>
+        <li>Notion student dashboards</li>
+      </ul>
+      <div class="punch">
+        <p>You don't want to make notes. You want to pass. I sell the shortcut.</p>
+      </div>
+    </div>
+    <div class="section" style="border-left-color: var(--pink); background: linear-gradient(135deg, var(--bg-card) 0%, rgba(244, 114, 182, 0.15) 100%);">
+      <h2>Next steps</h2>
+      <p>Create your first pack (flashcards or a study guide), list it as a PDF or Notion template, and share the link. You set the price — $5 to $20 per pack is a great start.</p>
+    </div>
+    <div class="cta-wrap">
+      <a href="contact.html?empire=study">Start the Study Empire →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <nav class="footer-links">
+        <a href="school.html">Home</a>
+        <a href="study-empire.html">Study Empire</a>
+        <a href="prompt-shop.html">Prompt Shop</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <p class="footer-contact">© Two Empires.</p>
+    </div>
+  </footer>
+</body>
+</html>

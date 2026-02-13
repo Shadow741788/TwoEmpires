@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Message sent — Two Empires</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0812;
+      --bg-card: #120f1a;
+      --border: #2e2a3a;
+      --text: #faf8ff;
+      --text-muted: #b8b0d0;
+      --study-bright: #c4b5fd;
+      --study-glow: rgba(139, 92, 246, 0.6);
+      --ai-bright: #5eead4;
+      --pink: #f472b6;
+      --cyan: #22d3ee;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; min-height: 100vh; }
+    .container { max-width: 720px; margin: 0 auto; padding: 0 2rem; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1.25rem 2rem;
+      background: linear-gradient(90deg, rgba(139, 92, 246, 0.4), rgba(244, 114, 182, 0.25), rgba(20, 184, 166, 0.2));
+      backdrop-filter: blur(16px);
+      border-bottom: 2px solid transparent;
+      border-image: linear-gradient(90deg, var(--study-bright), var(--pink), var(--ai-bright)) 1;
+    }
+    .nav-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 1.5rem; background: linear-gradient(135deg, var(--study-bright), var(--pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-decoration: none; }
+    .nav-links { display: flex; gap: 2.5rem; }
+    .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 1.05rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--study-bright); }
+    .nav-cta { display: inline-block; padding: 0.75rem 1.5rem; background: linear-gradient(135deg, var(--study-bright), var(--pink)); color: #fff; text-decoration: none; font-weight: 600; font-size: 1rem; border-radius: 12px; }
+
+    .done-wrap {
+      min-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+    .done-icon {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+      filter: drop-shadow(0 0 24px var(--study-glow));
+    }
+    .done-wrap h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(135deg, var(--ai-bright), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .done-wrap p {
+      color: var(--text-muted);
+      font-size: 1.15rem;
+      max-width: 420px;
+      margin-bottom: 2rem;
+    }
+    .done-wrap a {
+      display: inline-block;
+      padding: 1rem 2rem;
+      background: linear-gradient(135deg, var(--study-bright), var(--pink));
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      border-radius: 12px;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+    .done-wrap a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px var(--study-glow);
+    }
+
+    footer { padding: 2.5rem 2rem; border-top: 2px solid transparent; border-image: linear-gradient(90deg, var(--study-bright), var(--pink)) 1; text-align: center; margin-top: auto; background: rgba(139, 92, 246, 0.08); }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; margin-bottom: 1.5rem; }
+    .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 1.05rem; }
+    .footer-links a:hover { color: var(--study-bright); }
+    .footer-contact { color: var(--text-muted); font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="school.html" class="nav-logo">Two Empires</a>
+      <div class="nav-links">
+        <a href="study-empire.html">Study Empire</a>
+        <a href="prompt-shop.html">Prompt Shop</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <a href="contact.html" class="nav-cta">Contact</a>
+    </div>
+  </nav>
+
+  <main class="done-wrap">
+    <div class="done-icon">✓</div>
+    <h1>Message sent</h1>
+    <p>Thanks for reaching out. I'll get back to you soon.</p>
+    <a href="school.html">Back to home</a>
+  </main>
+
+  <footer>
+    <div class="container">
+      <nav class="footer-links">
+        <a href="school.html">Home</a>
+        <a href="study-empire.html">Study Empire</a>
+        <a href="prompt-shop.html">Prompt Shop</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <p class="footer-contact">© Two Empires.</p>
+    </div>
+  </footer>
+</body>
+</html>

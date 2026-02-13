@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Two Empires — Study & AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0812;
+      --bg-card: #120f1a;
+      --border: #2e2a3a;
+      --text: #faf8ff;
+      --text-muted: #b8b0d0;
+      --study: #8b5cf6;
+      --study-bright: #c4b5fd;
+      --study-glow: rgba(139, 92, 246, 0.6);
+      --ai: #14b8a6;
+      --ai-bright: #5eead4;
+      --ai-glow: rgba(20, 184, 166, 0.6);
+      --orange: #fb923c;
+      --pink: #f472b6;
+      --cyan: #22d3ee;
+      --yellow: #fde047;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+
+    /* Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1.25rem 2rem;
+      background: linear-gradient(90deg, rgba(139, 92, 246, 0.35), rgba(244, 114, 182, 0.2), rgba(20, 184, 166, 0.25));
+      backdrop-filter: blur(16px);
+      border-bottom: 2px solid transparent;
+      border-image: linear-gradient(90deg, var(--study-bright), var(--pink), var(--ai-bright)) 1;
+    }
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, var(--study-bright), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .nav-links { display: flex; gap: 2.5rem; }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--cyan); }
+    .nav-cta {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background: linear-gradient(135deg, var(--study), var(--pink));
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      border-radius: 12px;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 28px var(--study-glow); }
+
+    /* Hero - bigger */
+    .hero {
+      text-align: center;
+      padding: 6rem 2rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 75% 55% at 25% 15%, rgba(139, 92, 246, 0.5), transparent 55%),
+        radial-gradient(ellipse 65% 55% at 75% 85%, rgba(20, 184, 166, 0.45), transparent 55%),
+        radial-gradient(ellipse 55% 45% at 85% 25%, rgba(244, 114, 182, 0.4), transparent 50%),
+        radial-gradient(ellipse 45% 35% at 15% 75%, rgba(34, 211, 238, 0.35), transparent 45%);
+      pointer-events: none;
+    }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(3rem, 8vw, 5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+      position: relative;
+      background: linear-gradient(135deg, var(--study-bright) 0%, var(--cyan) 35%, var(--pink) 65%, var(--ai-bright) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p { font-size: clamp(1.15rem, 2vw, 1.35rem); color: var(--text-muted); max-width: 520px; margin: 0 auto; }
+
+    /* Empire cards - bigger, more colorful */
+    .empires { padding: 2rem 2rem 6rem; }
+    .empire {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 3.5rem;
+      margin-bottom: 3rem;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+      margin-bottom: 3rem;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+    .empire:hover {
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      transform: translateY(-4px);
+    }
+    .empire.study {
+      border-left: 6px solid var(--study-bright);
+      background: linear-gradient(135deg, var(--bg-card) 0%, rgba(139, 92, 246, 0.28) 45%, rgba(244, 114, 182, 0.12) 100%);
+    }
+    .empire.study:hover { border-color: var(--pink); box-shadow: 0 20px 60px var(--study-glow); }
+    .empire.ai {
+      border-left: 6px solid var(--ai-bright);
+      background: linear-gradient(135deg, var(--bg-card) 0%, rgba(20, 184, 166, 0.28) 45%, rgba(34, 211, 238, 0.15) 100%);
+    }
+    .empire.ai:hover { border-color: var(--cyan); box-shadow: 0 20px 60px var(--ai-glow); }
+
+    .empire-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .empire-number { font-size: 2.5rem; }
+    .empire-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 800;
+    }
+    .empire.study .empire-title {
+      color: var(--study-bright);
+      text-shadow: 0 0 40px var(--study-glow);
+    }
+    .empire.ai .empire-title {
+      color: var(--ai-bright);
+      text-shadow: 0 0 40px var(--ai-glow);
+    }
+    .empire-emoji { font-size: 2rem; }
+
+    .empire-tagline { font-size: clamp(1.1rem, 2vw, 1.3rem); color: var(--text-muted); margin-bottom: 1.5rem; font-style: italic; }
+
+    .empire h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+    .empire.study h3 { color: var(--study-bright); }
+    .empire.ai h3 { color: var(--ai-bright); }
+    .empire ul { list-style: none; margin-bottom: 2rem; }
+    .empire li {
+      padding: 0.6rem 0;
+      padding-left: 2rem;
+      position: relative;
+      color: var(--text);
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+    }
+    .empire.study li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--study-bright);
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .empire.ai li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--ai-bright);
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .empire-punch {
+      border-radius: 16px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 2rem;
+      border: 2px solid var(--border);
+    }
+    .empire.study .empire-punch {
+      border-left: 5px solid var(--study-bright);
+      background: rgba(139, 92, 246, 0.2);
+    }
+    .empire.ai .empire-punch {
+      border-left: 5px solid var(--ai-bright);
+      background: rgba(20, 184, 166, 0.2);
+    }
+    .empire-punch p { font-size: clamp(1.1rem, 2vw, 1.25rem); color: var(--text); font-weight: 600; margin: 0; }
+
+    .empire-cta {
+      display: inline-block;
+      padding: 1rem 2.25rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-decoration: none;
+      border-radius: 14px;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+    .empire.study .empire-cta {
+      background: linear-gradient(135deg, var(--study), var(--study-bright));
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
+    }
+    .empire.study .empire-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px var(--study-glow);
+    }
+    .empire.ai .empire-cta {
+      background: linear-gradient(135deg, var(--ai), var(--ai-bright));
+      color: #0a0812;
+      box-shadow: 0 4px 20px rgba(20, 184, 166, 0.4);
+    }
+    .empire.ai .empire-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px var(--ai-glow);
+    }
+
+    /* How it works */
+    .how-section {
+      padding: 5rem 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      border-top: 1px solid var(--border);
+    }
+    .how-section h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 2rem;
+      background: linear-gradient(135deg, var(--study-bright), var(--ai-bright));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .how-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .how-card:hover { border-color: var(--cyan); transform: translateY(-4px); }
+    .how-card .num {
+      display: inline-block;
+      width: 48px;
+      height: 48px;
+      line-height: 48px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      border-radius: 14px;
+      margin-bottom: 1rem;
+    }
+    .how-card:nth-child(1) .num { background: linear-gradient(135deg, var(--study-bright), var(--pink)); color: #fff; }
+    .how-card:nth-child(2) .num { background: linear-gradient(135deg, var(--ai-bright), var(--cyan)); color: #0a0812; }
+    .how-card:nth-child(3) .num { background: linear-gradient(135deg, var(--pink), var(--orange)); color: #fff; }
+    .how-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--text); }
+    .how-card p { font-size: 0.95rem; color: var(--text-muted); }
+
+    /* CTA strip */
+    .cta-strip {
+      padding: 4rem 2rem;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(20, 184, 166, 0.15) 100%);
+      border-top: 2px solid var(--border);
+      border-bottom: 2px solid var(--border);
+    }
+    .cta-strip h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+    .cta-strip p { color: var(--text-muted); margin-bottom: 1.5rem; font-size: 1.1rem; }
+    .cta-strip a {
+      display: inline-block;
+      padding: 1rem 2rem;
+      background: linear-gradient(135deg, var(--study-bright), var(--pink));
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      border-radius: 14px;
+      box-shadow: 0 8px 28px var(--study-glow);
+      transition: transform 0.15s;
+    }
+    .cta-strip a:hover { transform: translateY(-3px); }
+
+    /* Footer */
+    footer {
+      padding: 2.5rem 2rem;
+      border-top: 2px solid transparent;
+      border-image: linear-gradient(90deg, var(--study-bright), var(--pink), var(--ai-bright)) 1;
+      text-align: center;
+      background: linear-gradient(180deg, transparent 0%, rgba(139, 92, 246, 0.1) 50%, rgba(20, 184, 166, 0.08) 100%);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.75rem; margin-bottom: 1rem; }
+    .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 1rem; font-weight: 500; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--cyan); }
+    .footer-contact { color: var(--text-muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="school.html" class="nav-logo">Two Empires</a>
+      <div class="nav-links">
+        <a href="study-empire.html">Study Empire</a>
+        <a href="prompt-shop.html">Prompt Shop</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <a href="contact.html" class="nav-cta">Contact</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1>Two empires. One playbook.</h1>
+    <p>Pick a niche. Sell the shortcut — or the cheat code.</p>
+  </header>
+
+  <section class="empires">
+    <article class="empire study">
+      <div class="empire-header">
+        <span class="empire-number">1️⃣</span>
+        <h2 class="empire-title">Digital Study Empire</h2>
+        <span class="empire-emoji">📚⚡</span>
+      </div>
+      <p class="empire-tagline">Students hate making notes. I sell the shortcut.</p>
+      <h3>I create & sell</h3>
+      <ul>
+        <li>Aesthetic flashcards</li>
+        <li>Middle school study guides</li>
+        <li>Homework templates</li>
+        <li>Notion student dashboards</li>
+      </ul>
+      <div class="empire-punch">
+        <p>They don't want to make notes. They want to pass. I sell the shortcut.</p>
+      </div>
+      <a href="study-empire.html" class="empire-cta">Start the Study Empire →</a>
+    </article>
+
+    <article class="empire ai">
+      <div class="empire-header">
+        <span class="empire-number">2️⃣</span>
+        <h2 class="empire-title">AI Prompt Shop</h2>
+        <span class="empire-emoji">🤖💡</span>
+      </div>
+      <p class="empire-tagline">People don't know how to use AI well. I sell the cheat codes.</p>
+      <h3>You sell</h3>
+      <ul>
+        <li>"Write my essay outline" prompts</li>
+        <li>"Start a business" prompt packs</li>
+        <li>"YouTube script generator" prompts</li>
+        <li>"Make me study smarter" prompts</li>
+      </ul>
+      <div class="empire-punch">
+        <p>They have the tool. They don't have the prompts. I sell the cheat codes.</p>
+      </div>
+      <a href="prompt-shop.html" class="empire-cta">Start the Prompt Shop →</a>
+    </article>
+  </section>
+
+  <section class="how-section">
+    <h2>How it works</h2>
+    <div class="how-grid">
+      <div class="how-card">
+        <span class="num">1</span>
+        <h3>Pick an empire</h3>
+        <p>Study Empire or Prompt Shop — or run both.</p>
+      </div>
+      <div class="how-card">
+        <span class="num">2</span>
+        <h3>Create & sell</h3>
+        <p>PDFs, Notion templates, prompt packs. You set the price.</p>
+      </div>
+      <div class="how-card">
+        <span class="num">3</span>
+        <h3>Get paid</h3>
+        <p>Cash Only (No Refunds). Keep it simple.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <h2>Ready to start?</h2>
+    <p>Pick a niche. Build once. Sell the shortcut — or the cheat code.</p>
+    <a href="contact.html">Get in touch →</a>
+  </section>
+
+  <footer>
+    <div class="container">
+      <nav class="footer-links">
+        <a href="school.html">Home</a>
+        <a href="study-empire.html">Study Empire</a>
+        <a href="prompt-shop.html">Prompt Shop</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <p class="footer-contact">© Two Empires</p>
+    </div>
+  </footer>
+</body>
+</html>
